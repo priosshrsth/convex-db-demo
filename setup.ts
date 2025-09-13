@@ -9,11 +9,6 @@ import fs from "fs";
 import { loadEnvConfig } from "@next/env";
 import { spawnSync } from "child_process";
 
-if (!fs.existsSync(".env.local")) {
-  // Something is off, skip the script.
-  process.exit(0);
-}
-
 const projectDir = process.cwd()
 loadEnvConfig(projectDir);
 
