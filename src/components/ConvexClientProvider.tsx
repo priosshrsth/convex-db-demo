@@ -2,8 +2,8 @@
 
 import { ConvexAuthNextjsProvider } from "@convex-dev/auth/nextjs";
 import { ConvexReactClient } from "convex/react";
-import { publicEnv } from "env";
 import type { ReactNode } from "react";
+import { publicEnv } from "@/env";
 
 const convex = new ConvexReactClient(publicEnv.CONVEX_URL);
 
