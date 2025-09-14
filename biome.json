@@ -1,0 +1,105 @@
+{
+  "$schema": "node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "ignoreUnknown": true,
+    "experimentalScannerIgnores": ["node_modules", ".next", ".idea", ".vercel"]
+  },
+  "formatter": {
+    "includes": ["**", "!src/modules/**", "!public/globe/main.js"],
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 120
+  },
+  "linter": {
+    "enabled": true,
+    "includes": ["**", "!src/modules/**", "!public/globe/main.js"],
+    "domains": {
+      "next": "recommended"
+    },
+    "rules": {
+      "recommended": true,
+      "suspicious": {
+        "noConsole": "error"
+      },
+      "style": {
+        "noProcessEnv": "error",
+        "useImportType": "error",
+        "noRestrictedImports": {
+          "options": {
+            "paths": {
+              "next/image": "Please use custom `NextImage` component instead.",
+              "next/link": "Please use custom `NextLink` component instead.",
+              "next/navigation": {
+                "importNames": ["useRouter"],
+                "message": "Please use useNextRouter from `useNextRouter.ts` instead."
+              },
+              "next/router": {
+                "importNames": ["useRouter"],
+                "message": "Please use useNextRouter from `useNextRouter.ts` instead."
+              },
+              "node:process": "Incorrectly imported node:process by IDE"
+            },
+            "patterns": [
+              {
+                "group": ["../*"],
+                "message": "Please use absolute imports instead of relative imports."
+              }
+            ]
+          },
+          "level": "error"
+        }
+      }
+    }
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "double"
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["env/**/*", "src/app/api/**/*"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noProcessEnv": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/app/api/**/*.{js,ts,jsx,tsx}", "src/server/**/*.{js,ts,jsx,tsx}"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noConsole": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/app/**/*.{js,ts,jsx,tsx}", "./*.mjs"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noDefaultExport": "off"
+          }
+        }
+      }
+    }
+  ],
+  "assist": {
+    "enabled": true,
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  }
+}
