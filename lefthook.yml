@@ -11,4 +11,4 @@ pre-push:
     - name: Type Check
       tags:
         - types
-      run: APP_ENV=production bun tsc  --skipLibCheck
+      run: APP_ENV=production bun run tsc  --skipLibCheck

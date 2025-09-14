@@ -5,15 +5,16 @@
  * You can safely delete it and remove it from package.json scripts.
  */
 
-import fs from "fs";
+import { spawnSync } from "node:child_process";
+import fs from "node:fs";
 import { loadEnvConfig } from "@next/env";
-import { spawnSync } from "child_process";
 
-const projectDir = process.cwd()
+const projectDir = process.cwd();
 loadEnvConfig(projectDir);
 
 const runOnceWorkflow = process.argv.includes("--once");
 
+// biome-ignore lint/style/noProcessEnv: <allow directly getting process.env here>
 if (runOnceWorkflow && process.env.SETUP_SCRIPT_RAN !== undefined) {
   // The script has already ran once, skip.
   process.exit(0);

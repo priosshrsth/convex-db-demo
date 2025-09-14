@@ -8,6 +8,7 @@
     "dev:backend": "convex dev",
     "predev": "convex dev --until-success && convex dev --once --run-sh \"bun setup.ts --once\" && convex dashboard",
     "build": "next build",
+    "prebuild": "bun ./prebuild.runner.ts",
     "start": "next start",
     "lint": "bun biome check --write --no-errors-on-unmatched",
     "tsc": "tsgo --noemit"
@@ -16,6 +17,7 @@
     "@convex-dev/auth": "^0.0.89",
     "@convex-dev/better-auth": "^0.8.0",
     "better-auth": "1.3.9",
+    "clsx": "^2.1.1",
     "convex": "^1.27.0",
     "next": "15.5.3",
     "react": "^19.1.1",

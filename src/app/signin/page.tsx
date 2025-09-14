@@ -39,30 +39,22 @@ export default function SignIn() {
           name="password"
           placeholder="Password"
         />
-        <button
-          className="bg-foreground text-background rounded-md"
-          type="submit"
-        >
+        <button className="bg-foreground text-background rounded-md" type="submit">
           {flow === "signIn" ? "Sign in" : "Sign up"}
         </button>
         <div className="flex flex-row gap-2">
-          <span>
-            {flow === "signIn"
-              ? "Don't have an account?"
-              : "Already have an account?"}
-          </span>
-          <span
-            className="text-foreground underline hover:no-underline cursor-pointer"
+          <span>{flow === "signIn" ? "Don't have an account?" : "Already have an account?"}</span>
+          <button
+            type="button"
+            className="text-foreground underline hover:no-underline"
             onClick={() => setFlow(flow === "signIn" ? "signUp" : "signIn")}
           >
             {flow === "signIn" ? "Sign up instead" : "Sign in instead"}
-          </span>
+          </button>
         </div>
         {error && (
           <div className="bg-red-500/20 border-2 border-red-500/50 rounded-md p-2">
-            <p className="text-foreground font-mono text-xs">
-              Error signing in: {error}
-            </p>
+            <p className="text-foreground font-mono text-xs">Error signing in: {error}</p>
           </div>
         )}
       </form>

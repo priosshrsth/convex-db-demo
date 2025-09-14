@@ -1,10 +1,10 @@
 "use client";
 
-import { useConvexAuth, useMutation, useQuery } from "convex/react";
-import { api } from "../convex/_generated/api";
-import Link from "next/link";
 import { useAuthActions } from "@convex-dev/auth/react";
+import { useConvexAuth, useMutation, useQuery } from "convex/react";
 import { useRouter } from "next/navigation";
+import { NextLink } from "src/components/core/NextLink";
+import { api } from "@/convex/_generated/api";
 
 export default function Home() {
   return (
@@ -14,9 +14,7 @@ export default function Home() {
         <SignOutButton />
       </header>
       <main className="p-8 flex flex-col gap-8">
-        <h1 className="text-4xl font-bold text-center">
-          Convex + Next.js + Convex Auth
-        </h1>
+        <h1 className="text-4xl font-bold text-center">Convex + Next.js + Convex Auth</h1>
         <Content />
       </main>
     </>
@@ -31,6 +29,7 @@ function SignOutButton() {
     <>
       {isAuthenticated && (
         <button
+          type="button"
           className="bg-slate-200 dark:bg-slate-800 text-foreground rounded-md px-2 py-1"
           onClick={() =>
             void signOut().then(() => {
@@ -64,11 +63,12 @@ function Content() {
     <div className="flex flex-col gap-8 max-w-lg mx-auto">
       <p>Welcome {viewer ?? "Anonymous"}!</p>
       <p>
-        Click the button below and open this page in another window - this data
-        is persisted in the Convex cloud database!
+        Click the button below and open this page in another window - this data is persisted in the Convex cloud
+        database!
       </p>
       <p>
         <button
+          type="button"
           className="bg-foreground text-background text-sm px-4 py-2 rounded-md"
           onClick={() => {
             void addNumber({ value: Math.floor(Math.random() * 10) });
@@ -77,12 +77,7 @@ function Content() {
           Add a random number
         </button>
       </p>
-      <p>
-        Numbers:{" "}
-        {numbers?.length === 0
-          ? "Click the button!"
-          : (numbers?.join(", ") ?? "...")}
-      </p>
+      <p>Numbers: {numbers?.length === 0 ? "Click the button!" : (numbers?.join(", ") ?? "...")}</p>
       <p>
         Edit{" "}
         <code className="text-sm font-bold font-mono bg-slate-200 dark:bg-slate-800 px-1 py-0.5 rounded-md">
@@ -99,9 +94,9 @@ function Content() {
       </p>
       <p>
         See the{" "}
-        <Link href="/server" className="underline hover:no-underline">
+        <NextLink href="/server" className="underline hover:no-underline">
           /server route
-        </Link>{" "}
+        </NextLink>{" "}
         for an example of loading data in a server component
       </p>
       <div className="flex flex-col">
@@ -139,15 +134,7 @@ function Content() {
   );
 }
 
-function ResourceCard({
-  title,
-  description,
-  href,
-}: {
-  title: string;
-  description: string;
-  href: string;
-}) {
+function ResourceCard({ title, description, href }: { title: string; description: string; href: string }) {
   return (
     <div className="flex flex-col gap-2 bg-slate-200 dark:bg-slate-800 p-4 rounded-md h-28 overflow-auto">
       <a href={href} className="text-sm underline hover:no-underline">
